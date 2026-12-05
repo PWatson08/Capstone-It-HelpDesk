@@ -8,7 +8,7 @@ Business Questions:
   2. Which support channel has the happiest clients?
   3. Which day of the week is busiest, and did anything unusual happen in the fall?
 
-AI Disclosure: AI was used as a guide in this process. When I ran into code issues, claude helped me troubleshoot and explain what I did wrong. There were also times where I used AI to check on my current workflow, making sure everything was in line with the goal of the project.
+AI Disclosure: AI was used as a guide in this process. When I ran into code issues that confused me, claude helped me troubleshoot and explain what I did wrong. There were also times where I used AI to check on my current workflow, making sure everything was in line with the goal of the project.
 """
 
 import os
