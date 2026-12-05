@@ -148,13 +148,41 @@ plt.show()
 # Upon analysis, it seems that security has both the longest resolution times and the highest missed deadline percentage.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
+print("---Business Question 2---") # label to make output easier
 # Which support channel has the happiest clients?
-# [Analysis + chart]
+by_happiness = df.groupby("channel")["satisfaction"].mean().sort_values(ascending=False) #grouping by channel and getting average satisfaction score to see which channel has the happiest clients.
+print(by_happiness) #print the average satisfaction by channel to see which is the highest along with the chart
+
+plt.figure(figsize=(10, 6))
+plt.bar(by_happiness.index, by_happiness.values, color = "green") # bar chart of average satisfaction by channel
+plt.title("Average Satisfaction by Channel") #name for chart
+plt.xlabel("Channel") #label for x-axis
+plt.ylabel("Average Satisfaction") #label for y-axis
+plt.tight_layout() #ensure theres no clipped labels
+plt.savefig("charts/happiness_by_channel.png", dpi = 150, bbox_inches = "tight") #save the chart to the charts folder with a dpi of 150 and tight bounding box to avoid clipping
+plt.show()
+
+#The clear winner is the chat channel, with the other 3 channels being very close to each other. The unknown channel is technically second but it isn't a real channel, so it won't be considered. 
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
+print("---Business Question 3---") # label to make output easier
 # Which day of the week is busiest, and did anything unusual happen in the fall?
 # [Analysis + chart]
+day_of_week = df.groupby("day_of_week")["ticket_id"].count().sort_values(ascending=False) #grouping by day of the week then counting how many tickets were on those days
+print(day_of_week) #printing ticket counts by day of week to see which day is busiest in the output along with chart.
+plt.figure(figsize=(10, 6))
+plt.bar(day_of_week.index, day_of_week.values, color = "blue") #bar chart to show the different days of the week in descending order. 
+plt.title("Ticket Count by Day of the Week") #name for chart
+plt.xlabel("Day of the Week") #label for x-axis
+plt.ylabel("Ticket Count") #label for y-axis
+plt.tight_layout() #ensure theres no clipped labels
+plt.savefig("charts/by_day_of_week.png", dpi = 150, bbox_inches = "tight") #save the chart to the charts folder with a dpi of 150 and
+plt.show()
+
+#The busiest day of the week was mondays, which was the only day of the week that surpassed 1000 tickets. It also had a near 300 ticket gap between the second place day, Tuesday.
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
-#df.to_csv("data/clean_data.csv", index=False)
-#print("\nCapstone complete. Clean data saved to data/clean_data.csv")
+df.to_csv("data/clean_data.csv", index=False)
+print("\nCapstone complete. Clean data saved to data/clean_data.csv")
+df_2 = pd.read_csv("data/clean_data.csv")
+print(df_2.shape) #seeing the shape of finished product
