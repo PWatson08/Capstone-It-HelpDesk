@@ -145,7 +145,7 @@ plt.ylabel("Average Missed Deadline Percentage") #label for y-axis
 plt.tight_layout() #ensure theres no clipped labels
 plt.savefig("charts/avg_missed_deadline_by_category.png",dpi = 150, bbox_inches = "tight") #save the chart to the charts folder with a dpi of 150 and tight bounding box to avoid clipping
 plt.show()
-# Upon analysis, it seems that security has both the longest resolution times and the highest missed deadline percentage.
+# Upon analysis, it can be seen that security has longest average resolution hours of 29.16 hours and highest missed deadline percentage of 78.7%.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 print("---Business Question 2---") # label to make output easier
@@ -162,8 +162,7 @@ plt.tight_layout() #ensure theres no clipped labels
 plt.savefig("charts/happiness_by_channel.png", dpi = 150, bbox_inches = "tight") #save the chart to the charts folder with a dpi of 150 and tight bounding box to avoid clipping
 plt.show()
 
-#The clear winner is the chat channel, with the other 3 channels being very close to each other. The unknown channel is technically second but it isn't a real channel, so it won't be considered. 
-
+#The happiest clients were those who used the chat channel, with an average satisfaction score of 4.5, which was 0.34 higher than the next highest, email (we disregard unknwon from this since it is not a real channel).
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 print("---Business Question 3---") # label to make output easier
 # Which day of the week is busiest, and did anything unusual happen in the fall?
@@ -179,8 +178,7 @@ plt.tight_layout() #ensure theres no clipped labels
 plt.savefig("charts/by_day_of_week.png", dpi = 150, bbox_inches = "tight") #save the chart to the charts folder with a dpi of 150 and
 plt.show()
 
-#The busiest day of the week was mondays, which was the only day of the week that surpassed 1000 tickets. It also had a near 300 ticket gap between the second place day, Tuesday.
-
+#The busiest day of the week was mondays with 1043 tickets, which was 21.5% of total tickets.
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv("data/clean_data.csv", index=False)
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
