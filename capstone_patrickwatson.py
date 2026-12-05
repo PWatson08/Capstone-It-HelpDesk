@@ -104,7 +104,8 @@ for p in ["Low", "Medium", "High", "Critical"]: #print a describe table for each
     print(f"\n---{p}---") #print labels
     print(df[df["priority"] == p]["resolution_hours"].describe()) #describe tables
 deadline_hours = {"Critical": 4, "High": 8, "Medium": 24, "Low": 48} #Setting baseline deadline hours. Critical ones should be completed quickly so I set it to 4, then gradually rased based on degree.
-df["missed_deadline"] = (df["resolution_hours"] > df["priority"].map(deadline_hours)).astype(float).where(df["resolution_hours"].notna()) #adding a column to indicate if the ticket missed its deadline based on the criteria I made previously. The where part is to make sure that if the resolution hours is NAN, the missed deadline is NAN too. So theres no sneaky outputs giving false averages, etc. 
+df["missed_deadline"] = (df["resolution_hours"] > df["priority"].map(deadline_hours)).astype(float).where(df["resolution_hours"].notna()) 
+#adding a column to indicate if the ticket missed its deadline based on the criteria I made previously. The where part is to make sure that if the resolution hours is NAN, the missed deadline is NAN too. So theres no sneaky outputs giving false averages, etc.
 
 df["month"] = df["opened_date"].dt.month #adding months so I can answer question 3 when it asks about the fall seasons.
 
@@ -114,16 +115,37 @@ df["day_of_week"] = df["opened_date"].dt.day_name() #adding day of week to help 
 
 
 # ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
-print("\nDescriptive stats (clean):")
-print(df.describe())
-#print("\nRevenue by :")
-#print(df.groupby("region")["revenue"].sum().sort_values(ascending=False))
+print("---Descriptive Summary---") # label to make output easier
+print("\nDescriptive stats (clean):") #label for the descriptive stats of the clean data
+print(df.describe()) #describe table printed
+print("\nRevenue by category:") # label for revenue by category
+print(df.groupby("category")["billed_amount"].sum().sort_values(ascending=False)) # prints the total revenue of each category in descending order
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
+print("---Business Question 1---") # label to make output easier
 # Which ticket types take longest, and which miss their deadline most?
-# [Your analysis code here]
-# [Your chart code here — with title, axis labels, savefig, show]
-# [Write a one-sentence finding in a comment]
+print(df.groupby("category")[["resolution_hours", "missed_deadline"]].mean().sort_values(by="resolution_hours", ascending = False)) #Grouping by category then sorting them by their average resolution time to see which takes the longest.
+avg_hours = df.groupby("category")["resolution_hours"].mean().sort_values(ascending = False)
+
+plt.figure(figsize=(10, 6))
+plt.bar(avg_hours.index, avg_hours.values, color = "purple") # bar chart of average resolution hours by category; bar is best because it easily shows the different groups and which is higher.
+plt.title("Average Resolution Hours by Category") #name for chart
+plt.xlabel("Category") #x-axis label
+plt.ylabel("Average Resolution Hours") # y-axis label
+plt.tight_layout() #no clipped labels
+plt.savefig("charts/avg_res_hours_by_category.png", dpi = 150, bbox_inches = "tight")
+plt.show()
+
+avg_pct = df.groupby("category")["missed_deadline"].mean().sort_values(ascending = False) #creating an average missed deadling percentage by category variable to call in my plot code.
+plt.figure(figsize=(10, 6))
+plt.bar(avg_pct.index, avg_pct.values, color = "orange") # bar chart of average missed deadline percentage by category
+plt.title("Average Missed Deadline Percentage by Category") #name for chart
+plt.xlabel("Category") #label for x-axis
+plt.ylabel("Average Missed Deadline Percentage") #label for y-axis
+plt.tight_layout() #ensure theres no clipped labels
+plt.savefig("charts/avg_missed_deadline_by_category.png",dpi = 150, bbox_inches = "tight") #save the chart to the charts folder with a dpi of 150 and tight bounding box to avoid clipping
+plt.show()
+# Upon analysis, it seems that security has both the longest resolution times and the highest missed deadline percentage.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # Which support channel has the happiest clients?
