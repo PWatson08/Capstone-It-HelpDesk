@@ -104,7 +104,7 @@ for p in ["Low", "Medium", "High", "Critical"]: #print a describe table for each
     print(f"\n---{p}---") #print labels
     print(df[df["priority"] == p]["resolution_hours"].describe()) #describe tables
 deadline_hours = {"Critical": 4, "High": 8, "Medium": 24, "Low": 48} #Setting baseline deadline hours. Critical ones should be completed quickly so I set it to 4, then gradually rased based on degree.
-df["missed_deadline"] = (df["resolution_hours"] > df)
+df["missed_deadline"] = (df["resolution_hours"] > df["priority"].map(deadline_hours)).astype(float).where(df["resolution_hours"].notna()) #adding a column to indicate if the ticket missed its deadline based on the criteria I made previously. The where part is to make sure that if the resolution hours is NAN, the missed deadline is NAN too. So theres no sneaky outputs giving false averages, etc. 
 
 df["month"] = df["opened_date"].dt.month #adding months so I can answer question 3 when it asks about the fall seasons.
 
@@ -114,9 +114,9 @@ df["day_of_week"] = df["opened_date"].dt.day_name() #adding day of week to help 
 
 
 # ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
-#print("\nDescriptive stats (clean):")
-#print(df.describe())
-#print("\nRevenue by region:")
+print("\nDescriptive stats (clean):")
+print(df.describe())
+#print("\nRevenue by :")
 #print(df.groupby("region")["revenue"].sum().sort_values(ascending=False))
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
