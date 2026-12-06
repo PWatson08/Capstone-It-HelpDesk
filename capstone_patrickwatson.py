@@ -147,6 +147,8 @@ plt.savefig("charts/avg_missed_deadline_by_category.png",dpi = 150, bbox_inches 
 plt.show()
 # Upon analysis, it can be seen that security has longest average resolution hours of 29.16 hours and highest missed deadline percentage of 78.7%.
 
+print(df["missed_deadline"].mean()) #printing the overall average missed deadline percentage.
+print(avg_hours.mean()) #printing the overall average resolution hours.
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 print("---Business Question 2---") # label to make output easier
 # Which support channel has the happiest clients?
@@ -180,7 +182,9 @@ plt.show()
 
 fall = df[df["is_fall"]].groupby("month")["ticket_id"].count() #grouping by month and counting how many tickets were opened in the fall season (September, October, November) to see if anything unusual happened in the fall.
 print(fall) #printing the ticket counts by month in the fall season to see.
-
+monthly_count = df.groupby("month")["ticket_id"].count() #grouping by month and counting how many tickets were opened in each month to see if anything unusual happened in the fall.
+print(monthly_count)
+print(monthly_count.mean())
 plt.figure(figsize=(10, 6))
 plt.bar(fall.index, fall.values, color = "red") #bar chart to show the different months in the fall season
 plt.title("Ticket Count by Month in Fall") #name for chart
