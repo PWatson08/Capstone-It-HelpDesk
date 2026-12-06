@@ -178,7 +178,21 @@ plt.tight_layout() #ensure theres no clipped labels
 plt.savefig("charts/by_day_of_week.png", dpi = 150, bbox_inches = "tight") #save the chart to the charts folder with a dpi of 150 and
 plt.show()
 
+fall = df[df["is_fall"]].groupby("month")["ticket_id"].count() #grouping by month and counting how many tickets were opened in the fall season (September, October, November) to see if anything unusual happened in the fall.
+print(fall) #printing the ticket counts by month in the fall season to see.
+
+plt.figure(figsize=(10, 6))
+plt.bar(fall.index, fall.values, color = "red") #bar chart to show the different months in the fall season
+plt.title("Ticket Count by Month in Fall") #name for chart
+plt.xlabel("Month") #label for x-axis
+plt.ylabel("Ticket Count") #label for y-axis
+plt.xticks([9, 10, 11], ["September", "October", "November"]) #change the x-axis labels to the month names instead of numbers
+plt.tight_layout()
+plt.savefig("charts/fall_ticket_count.png", dpi = 150, bbox_inches = "tight") #save the chart to the charts folder with a dpi of 150 and tight bounding box to avoid clipping
+plt.show()
+
 #The busiest day of the week was mondays with 1043 tickets, which was 21.5% of total tickets.
+#The amount of tickets in the fall decreased by month, with september having 559 tickets, 507 in october, and 386 in november.
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv("data/clean_data.csv", index=False)
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
