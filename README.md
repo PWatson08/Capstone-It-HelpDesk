@@ -2,7 +2,8 @@
 Patrick Watson
 This is my Capstone project for ISM2411
 
-Youtube video link: https://www.youtube.com/watch?v=bbj7vK0rP2U
+[![Capstone video](https://img.youtube.com/vi/bbj7vK0rP2U/0.jpg)](https://www.youtube.com/watch?v=bbj7vK0rP2U)
+
 My channel: www.youtube.com/@Pwdoo1029
 
 ## How to Run 
